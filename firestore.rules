@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Reglas para la colección de REGALOS
+    match /gifts/{giftId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Reglas para la CARTA personal y CONFIGURACIÓN
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Reglas para USUARIOS ESPECIALES (claves de invitados)
+    match /special_users/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
