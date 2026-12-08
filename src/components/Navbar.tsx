@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Sparkles className="w-3 h-3 text-festive-gold animate-pulse hidden md:inline-block" />
             </div>
             <p className="text-[10px] sm:text-[11px] text-emerald-400/90 uppercase tracking-widest font-sans font-semibold hidden xs:block">
-              Navidad & Cumpleaños
+              Navidad & Reyes
             </p>
           </div>
         </div>

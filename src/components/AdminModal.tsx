@@ -17,7 +17,7 @@ import {
   KeyRound,
   Undo2
 } from 'lucide-react';
-import type { Gift, LetterConfig, GiftCategory, GiftPriority } from '../types';
+import type { Gift, LetterConfig, GiftPriority } from '../types';
 import { isFirebaseConfigured, firebaseConfig } from '../config/firebase';
 import { giftService } from '../services/giftService';
 import { useAuth } from '../context/AuthContext';
@@ -51,7 +51,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
     img: '',
     link: '',
     descripcion: '',
-    category: 'ambos' as GiftCategory,
     priority: 'deseado' as GiftPriority,
     visibleTo: ['all'] as string[]
   });
@@ -81,7 +80,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
       img: '',
       link: '',
       descripcion: '',
-      category: 'ambos',
       priority: 'deseado',
       visibleTo: ['all']
     });
@@ -96,7 +94,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
       img: gift.img,
       link: gift.link,
       descripcion: gift.descripcion,
-      category: gift.category,
       priority: gift.priority,
       visibleTo: gift.visibleTo || ['all']
     });
@@ -333,19 +330,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-slate-300">Categoría:</label>
-                      <select
-                        value={giftForm.category}
-                        onChange={(e) => setGiftForm({ ...giftForm, category: e.target.value as GiftCategory })}
-                        className="w-full px-3 py-2 bg-black/40 border border-festive-pine rounded-xl text-[16px] sm:text-sm text-slate-100 focus:outline-none focus:border-festive-gold"
-                      >
-                        <option value="ambos">✨ Navidad & Cumpleaños (Ambos)</option>
-                        <option value="navidad">🎄 Solo Reyes / Navidad</option>
-                        <option value="cumpleanos">🎂 Solo Cumpleaños</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-1">
                       <label className="text-xs font-semibold text-slate-300">Nivel de ilusión:</label>
                       <select
                         value={giftForm.priority}
@@ -457,8 +441,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                             </p>
                             <div className="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
                               <span className="text-festive-gold font-bold">{g.price}</span>
-                              <span>•</span>
-                              <span>{g.category}</span>
                               <span>•</span>
                               <span>👁️ {g.visibleTo.includes('all') ? 'Todos' : g.visibleTo.join(', ')}</span>
                             </div>

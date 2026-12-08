@@ -65,14 +65,8 @@ export const GiftCard: React.FC<GiftCardProps> = ({
                 <span>{gift.price}</span>
               </div>
 
-              {/* Category Badge (Top Left) */}
+              {/* Priority Badge (Top Left) */}
               <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
-                <span className="px-2.5 py-0.5 rounded-full bg-festive-forest/90 backdrop-blur-md border border-festive-pine text-[11px] text-slate-200 font-medium">
-                  {gift.category === 'navidad' && '🎄 Reyes / Navidad'}
-                  {gift.category === 'cumpleanos' && '🎂 Cumpleaños'}
-                  {gift.category === 'ambos' && '✨ Navidad & Cumple'}
-                </span>
-
                 {gift.priority === 'ilusion-maxima' && (
                   <span className="px-2 py-0.5 rounded-full bg-festive-wine/90 backdrop-blur-md border border-festive-gold/40 text-[10px] text-festive-goldLight font-semibold flex items-center gap-1">
                     <Sparkles className="w-2.5 h-2.5 text-festive-gold" />

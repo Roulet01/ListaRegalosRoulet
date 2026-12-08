@@ -1,4 +1,3 @@
-export type GiftCategory = 'navidad' | 'cumpleanos' | 'ambos';
 export type GiftPriority = 'deseado' | 'muy-deseado' | 'ilusion-maxima';
 
 export interface Gift {
@@ -8,7 +7,6 @@ export interface Gift {
   img: string;
   link: string;
   descripcion: string;
-  category: GiftCategory;
   priority: GiftPriority;
   visibleTo: string[]; // ['all'] or specific usernames like ['Ana']
   isReserved: boolean;

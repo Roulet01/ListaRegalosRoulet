@@ -1,6 +1,6 @@
 # Lista de Deseos & Regalos | Raúl
 
-Web para compartir deseos de Navidad, Reyes y cumpleaños con familia y amigos. React + TypeScript + Vite + Tailwind, con Firestore y GitHub Pages.
+Web para compartir deseos de Navidad y Reyes con familia y amigos. React + TypeScript + Vite + Tailwind, con Firestore y GitHub Pages.
 
 ## Funciones
 

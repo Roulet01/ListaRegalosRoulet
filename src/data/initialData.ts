@@ -2,14 +2,14 @@ import type { Gift, LetterConfig, SpecialUser } from '../types';
 
 export const INITIAL_LETTER: LetterConfig = {
   titulo: 'Queridos Reyes Magos, Familia y Amigos 🎄',
-  subtitulo: 'Bienvenidos a mi lista oficial de deseos de Navidad y Cumpleaños',
+  subtitulo: 'Bienvenidos a mi lista oficial de deseos de Navidad y Reyes',
   parrafos: [
-    '¡Hola! Aquí tenéis mi lista de cosas que me harían ilusión para Navidad, Reyes o mi Cumpleaños.',
+    '¡Hola! Aquí tenéis mi lista de cosas que me harían ilusión para Navidad o Reyes.',
     'En cada una podéis ver los detalles, el precio y el enlace. Si os pedís alguna, marcadla como comprada para que nadie la repita.',
     '¡Muchas gracias!'
   ],
   firma: 'Con mucho cariño, Raúl ❤️',
-  temporada: 'Navidad 2026 & Cumpleaños',
+  temporada: 'Navidad 2026',
   ultimaActualizacion: new Date().toISOString()
 };
 

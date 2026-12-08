@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Search, Sparkles, RotateCcw, Check } from 'lucide-react';
-import type { GiftCategory } from '../types';
+import { X, Search, Sparkles, RotateCcw } from 'lucide-react';
 import type { StatusFilter, PriorityFilter } from './FiltersBar';
 import { PRIORITY_OPTIONS } from './FiltersBar';
 import { sounds } from '../utils/audio';
@@ -9,8 +8,6 @@ import { sounds } from '../utils/audio';
 interface MobileFilterSheetProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedCategory: GiftCategory | 'all';
-  setSelectedCategory: (cat: GiftCategory | 'all') => void;
   statusFilter: StatusFilter;
   setStatusFilter: (status: StatusFilter) => void;
   priorityFilter: PriorityFilter;
@@ -24,8 +21,6 @@ interface MobileFilterSheetProps {
 export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({
   isOpen,
   onClose,
-  selectedCategory,
-  setSelectedCategory,
   statusFilter,
   setStatusFilter,
   priorityFilter,
@@ -35,11 +30,10 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({
   totalCount,
   filteredCount,
 }) => {
-  const isFiltered = selectedCategory !== 'all' || statusFilter !== 'all' || priorityFilter !== 'all' || searchQuery.trim() !== '';
+  const isFiltered = statusFilter !== 'all' || priorityFilter !== 'all' || searchQuery.trim() !== '';
 
   const handleReset = () => {
     sounds.playClick();
-    setSelectedCategory('all');
     setStatusFilter('all');
     setPriorityFilter('all');
     setSearchQuery('');
@@ -112,50 +106,6 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({
                       ✕
                     </button>
                   )}
-                </div>
-              </div>
-
-              {/* Categorías */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                  Ocasión / Categoría
-                </label>
-                <div className="grid grid-cols-1 gap-2">
-                  <button
-                    onClick={() => { sounds.playClick(); setSelectedCategory('all'); }}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all ${
-                      selectedCategory === 'all'
-                        ? 'bg-festive-gold text-festive-dark font-bold shadow-md'
-                        : 'bg-festive-forest/60 text-slate-300 border border-festive-pine/50'
-                    }`}
-                  >
-                    <span>Todos los regalos</span>
-                    {selectedCategory === 'all' && <Check className="w-4 h-4" />}
-                  </button>
-
-                  <button
-                    onClick={() => { sounds.playClick(); setSelectedCategory('navidad'); }}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all ${
-                      selectedCategory === 'navidad'
-                        ? 'bg-festive-cranberry text-white font-bold shadow-md border border-festive-gold/40'
-                        : 'bg-festive-forest/60 text-slate-300 border border-festive-pine/50'
-                    }`}
-                  >
-                    <span>🎄 Reyes & Navidad</span>
-                    {selectedCategory === 'navidad' && <Check className="w-4 h-4" />}
-                  </button>
-
-                  <button
-                    onClick={() => { sounds.playClick(); setSelectedCategory('cumpleanos'); }}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all ${
-                      selectedCategory === 'cumpleanos'
-                        ? 'bg-amber-600 text-white font-bold shadow-md border border-amber-400/40'
-                        : 'bg-festive-forest/60 text-slate-300 border border-festive-pine/50'
-                    }`}
-                  >
-                    <span>🎂 Cumpleaños</span>
-                    {selectedCategory === 'cumpleanos' && <Check className="w-4 h-4" />}
-                  </button>
                 </div>
               </div>
 

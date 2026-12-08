@@ -11,7 +11,7 @@ import { LoginModal } from './components/LoginModal';
 import { AdminModal } from './components/AdminModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { MobileFilterSheet } from './components/MobileFilterSheet';
-import type { Gift, LetterConfig, GiftCategory, GiftPriority } from './types';
+import type { Gift, LetterConfig, GiftPriority } from './types';
 import { INITIAL_LETTER } from './data/initialData';
 import { giftService } from './services/giftService';
 import { useAuth } from './context/AuthContext';
@@ -35,7 +35,6 @@ export const AppContent: React.FC = () => {
   const [soundActive, setSoundActive] = useState<boolean>(true);
 
   // Filters
-  const [selectedCategory, setSelectedCategory] = useState<GiftCategory | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -78,9 +77,8 @@ export const AppContent: React.FC = () => {
 
   // Filter gifts by:
   // 1. Audience / Visibility (Public vs Special Unlocked User vs Admin)
-  // 2. Category
-  // 3. Status (Available / Reserved)
-  // 4. Search query
+  // 2. Status (Available / Reserved)
+  // 3. Search query
   // Results are ordered by priority (intensity), highest first.
   const filteredGifts = useMemo(() => {
     const priorityRank: Record<GiftPriority, number> = {
@@ -104,14 +102,7 @@ export const AppContent: React.FC = () => {
         }
       }
 
-      // 2. CATEGORY:
-      if (selectedCategory !== 'all') {
-        if (gift.category !== 'ambos' && gift.category !== selectedCategory) {
-          return false;
-        }
-      }
-
-      // 3. STATUS:
+      // 2. STATUS:
       if (statusFilter === 'available' && gift.isReserved) {
         return false;
       }
@@ -119,12 +110,12 @@ export const AppContent: React.FC = () => {
         return false;
       }
 
-      // 3b. PRIORITY (interest level):
+      // 2b. PRIORITY (interest level):
       if (priorityFilter !== 'all' && gift.priority !== priorityFilter) {
         return false;
       }
 
-      // 4. SEARCH QUERY:
+      // 3. SEARCH QUERY:
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase().trim();
         const matchesName = gift.name.toLowerCase().includes(query);
@@ -137,7 +128,7 @@ export const AppContent: React.FC = () => {
 
       return true;
     }).sort((a, b) => (priorityRank[b.priority] ?? 0) - (priorityRank[a.priority] ?? 0));
-  }, [gifts, isAdmin, session, selectedCategory, statusFilter, priorityFilter, searchQuery]);
+  }, [gifts, isAdmin, session, statusFilter, priorityFilter, searchQuery]);
 
   const handleOpenReserve = (gift: Gift) => {
     setReserveModalState({ gift, mode: 'reserve' });
@@ -160,7 +151,7 @@ export const AppContent: React.FC = () => {
     setLetter(newLetter);
   };
 
-  const isFiltered = Boolean(selectedCategory !== 'all' || statusFilter !== 'all' || priorityFilter !== 'all' || searchQuery.trim() !== '');
+  const isFiltered = Boolean(statusFilter !== 'all' || priorityFilter !== 'all' || searchQuery.trim() !== '');
 
   return (
     <div className="relative min-h-screen flex flex-col justify-between selection:bg-festive-wine selection:text-white">
@@ -191,7 +182,7 @@ export const AppContent: React.FC = () => {
           </div>
 
           <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-slate-100 tracking-tight leading-tight">
-            {letter.titulo || 'Mis Deseos de Reyes & Cumpleaños'}
+            {letter.titulo || 'Mis Deseos de Navidad y Reyes'}
           </h1>
 
           <p className="text-xs sm:text-base text-slate-300 font-light max-w-lg mx-auto">
@@ -206,8 +197,6 @@ export const AppContent: React.FC = () => {
         {/* Filter Controls Bar - Desktop Version */}
         <div className="hidden md:block">
           <FiltersBar
-            selectedCategory={selectedCategory}
-            setSelectedCategory={setSelectedCategory}
             statusFilter={statusFilter}
             setStatusFilter={setStatusFilter}
             priorityFilter={priorityFilter}
@@ -278,8 +267,6 @@ export const AppContent: React.FC = () => {
       <MobileFilterSheet
         isOpen={mobileFiltersOpen}
         onClose={() => setMobileFiltersOpen(false)}
-        selectedCategory={selectedCategory}
-        setSelectedCategory={setSelectedCategory}
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
         priorityFilter={priorityFilter}

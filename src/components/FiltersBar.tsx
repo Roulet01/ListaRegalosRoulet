@@ -1,6 +1,6 @@
 import React from 'react';
 import { Search, Sparkles, Gift } from 'lucide-react';
-import type { GiftCategory, GiftPriority } from '../types';
+import type { GiftPriority } from '../types';
 import { sounds } from '../utils/audio';
 
 export type StatusFilter = 'all' | 'available' | 'reserved';
@@ -13,8 +13,6 @@ export const PRIORITY_OPTIONS: { value: GiftPriority; label: string }[] = [
 ];
 
 interface FiltersBarProps {
-  selectedCategory: GiftCategory | 'all';
-  setSelectedCategory: (cat: GiftCategory | 'all') => void;
   statusFilter: StatusFilter;
   setStatusFilter: (status: StatusFilter) => void;
   priorityFilter: PriorityFilter;
@@ -26,8 +24,6 @@ interface FiltersBarProps {
 }
 
 export const FiltersBar: React.FC<FiltersBarProps> = ({
-  selectedCategory,
-  setSelectedCategory,
   statusFilter,
   setStatusFilter,
   priorityFilter,
@@ -71,42 +67,8 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
         </div>
       </div>
 
-      {/* Pill Buttons for Categories & Status */}
+      {/* Pill Buttons for Status */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-        {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            onClick={() => { sounds.playClick(); setSelectedCategory('all'); }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              selectedCategory === 'all'
-                ? 'bg-festive-gold text-festive-dark font-semibold shadow-sm'
-                : 'bg-festive-forest/60 text-slate-300 hover:bg-festive-pine/70 border border-festive-pine/50'
-            }`}
-          >
-            Todos los regalos
-          </button>
-          <button
-            onClick={() => { sounds.playClick(); setSelectedCategory('navidad'); }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
-              selectedCategory === 'navidad'
-                ? 'bg-festive-cranberry text-white font-semibold shadow-sm border border-festive-gold/40'
-                : 'bg-festive-forest/60 text-slate-300 hover:bg-festive-pine/70 border border-festive-pine/50'
-            }`}
-          >
-            <span>🎄 Reyes & Navidad</span>
-          </button>
-          <button
-            onClick={() => { sounds.playClick(); setSelectedCategory('cumpleanos'); }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
-              selectedCategory === 'cumpleanos'
-                ? 'bg-amber-600 text-white font-semibold shadow-sm border border-amber-400/40'
-                : 'bg-festive-forest/60 text-slate-300 hover:bg-festive-pine/70 border border-festive-pine/50'
-            }`}
-          >
-            <span>🎂 Cumpleaños</span>
-          </button>
-        </div>
-
         {/* Status Filters */}
         <div className="flex flex-wrap items-center gap-1.5">
           <button

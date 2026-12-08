@@ -104,9 +104,6 @@ export const ReserveModal: React.FC<ReserveModalProps> = ({
               <p className="text-xs text-festive-gold font-bold mt-0.5">
                 {gift.price}
               </p>
-              <span className="inline-block text-[10px] text-slate-400 mt-0.5">
-                {gift.category === 'navidad' ? '🎄 Reyes / Navidad' : gift.category === 'cumpleanos' ? '🎂 Cumpleaños' : '✨ Navidad & Cumple'}
-              </span>
             </div>
           </div>
 
